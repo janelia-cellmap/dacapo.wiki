@@ -3,7 +3,7 @@ DaCapo is a framework for toolset for easily accesing established machine learni
 
 ## Overview of DaCapo Workflow
 
-
+![DaCapo map](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
 
 
 
