@@ -1,7 +1,13 @@
-Welcome to the DaCapo wiki!
+Welcome to the DaCapo user guide!
 
-DaCapo is a framework for easy application of established machine learning techniques to help identify objects e.g., organelles) in large, multi-dimensional images. It's goal is to bring the power of machine learning tools to all biologists, regardless of how much (or little) experience they have using these techniques.
+# What is DaCapo?
+DaCapo is a framework for toolset for easily accesing established machine learning approages to help identify objects e.g., organelles) in large, multi-dimensional images. It's goal is to bring the power of machine learning tools to all biologists, regardless of how much (or little) experience they have using these techniques.
 
+## DaCapo Workflow
+
+Overview of DaCapo
+
+# What is in this user guide?
 In this wiki user guide, you can find what you need to use DaCapo.
  
 1. What files and applications you need before you start
