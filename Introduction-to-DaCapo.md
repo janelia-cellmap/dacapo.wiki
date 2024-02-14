@@ -11,10 +11,9 @@ DaCapo is a framework for toolset for easily accesing established machine learni
 # What is in this user guide?
 In this wiki user guide, you can find what you need to use DaCapo.
  
-1. What files and applications you need before you start
-2. Setting up a DaCapo-specific environment on your computer
-3. Creating configuration files to tell DaCapo wht to do
-4. Evaluating your results.
+1. What you need before you start using DaCapo
+2. Creating configuration files to tell DaCapo wht to do
+3. Evaluating your results.
 
 
 
