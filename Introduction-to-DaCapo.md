@@ -3,11 +3,21 @@ DaCapo is a framework for toolset for easily accessing established machine learn
 
 ## How DaCapo works
 
-DaCapo trains established machine learning models to identify and label different object types in three-dimensional images. To do this, it needs to access raw and previously annotated images for training the neural network and validating the network. It can then use the network to identify and label objects in the entire dataset.
-
-Before you can start training and using your model, you need to configure four components of DaCapo.
+DaCapo trains established machine learning models to identify and label different object types in three-dimensional images. 
 
 ![DaCapo map](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
+
+For DaCapo to help you, you first need to: 
+1. Configure Data Splits, to tell DaCapo where to find your data.
+2. Configure the Architecture of the model you want to use, or tell DaCapo which pre-configured architecture to use.
+3. Configure Tasks to tel DaCapo what you want your model to do, e.g., identify all the mitochondria in a 3D image.
+4. Configure the Run, telling DaCapo how long you want to traing the model, how often you want to validate the model, etc.
+
+
+
+
+
+
 
 
 
