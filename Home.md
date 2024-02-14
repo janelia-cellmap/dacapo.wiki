@@ -2,9 +2,15 @@ Welcome to the DaCapo wiki!
 
 DaCapo is a framework for easy application of established machine learning techniques to help identify objects e.g., organelles) in large, multi-dimensional images. It's goal is to bring the power of machine learning tools to all biologists, regardless of how much (or little) experience they have using these techniques.
 
-In this wiki user guide, you can find what you need to start using DaGapo.
+In this wiki user guide, you can find what you need to use DaCapo.
+ 
+1. What files and applications you need before you start
+2. Setting up a DaCapo-specific environment on your computer
+3. Creating configuration files to tell DaCapo wht to do
+4. Evaluating your results.
 
-W...
+
+
 
 ![dacapo_git_map.pdf](https://github.com/janelia-cellmap/dacapo/files/14250724/dacapo_git_map.pdf)
 
