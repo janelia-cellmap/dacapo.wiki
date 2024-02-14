@@ -3,7 +3,7 @@ DaCapo is a framework for toolset for easily accessing established machine learn
 
 ## How DaCapo works
 
-DaCapo trains established machine learning models to identify and label different object types in three-dimensional images. 
+DaCapo helps you configure and train established machine learning models to identify and label different objects in three-dimensional images. After a training run, DaCapo help you identify the best learningn model for your task, which you can then use to process your entire dataset.
 
 ![DaCapo map](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
 
