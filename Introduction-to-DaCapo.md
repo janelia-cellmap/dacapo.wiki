@@ -7,8 +7,7 @@ DaCapo trains established machine learning models to identify and label differen
 
 Before you can start training and using your model, you need to configure four components of DaCapo.
 
-![](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
-
+![DaCapo map](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
 
 
 
