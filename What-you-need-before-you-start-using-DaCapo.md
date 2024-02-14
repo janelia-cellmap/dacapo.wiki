@@ -12,14 +12,21 @@ Two pairings of raw and ground truth data are needed:
 * **Training data**: used for initial training of the model
 * **Validation data**: used to verity that your model has not simply memorized the training set
 
-## Hardware Requirements
-We recommend yoor hardware meets the following specifications:
+# Hardware Requirements
+We recommend your hardware meets the following specifications:
 
-## Software Requirements
+# Software Requirements
 We suggest you create a separate environment on your computer for using DaCapo. This helps ensure that you use the proper versions of software, etc.
 
 Install the following software packages on your DaCapo environment:
 
-DaCapo
-Mongo
-Python
+**DaCapo**: pip install git+https://github.com/funkelab/dacapo
+
+**Python**: DaCapo is written in Python and you tell it what to do usingn Puthon scripts. This user guide aims to tell you what you need to do in Python, even if you have never used this programming language before.
+
+## Recommended but Optional software
+**Mongo**: We encourage you save the data created during your DaCapo run (e.g., loss and validation data) to a mongo database. This will allow you to quickly fetch specific scores from a range of experiments for comparison. 
+
+Note: this option requires some set up: you need a mongodb accessible and you need to configure DaCapo to know where to find it. 
+
+If you just want to get started quickly, you can saveall data to disk.
