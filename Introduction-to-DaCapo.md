@@ -13,6 +13,8 @@ For DaCapo to help you, you first need to:
 3. Configure Tasks to tel DaCapo what you want your model to do, e.g., identify all the mitochondria in a 3D image.
 4. Configure the Run, telling DaCapo how long you want to traing the model, how often you want to validate the model, etc.
 
+The output of the run includes the loss and validation scores for each validation step, so you can choose which iteration to use for processing your entire set.
+
 
 
 
