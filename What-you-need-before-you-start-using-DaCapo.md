@@ -16,8 +16,9 @@ Two pairings of raw and ground truth data are needed:
 We recommend yoor hardware meets the following specifications:
 
 ## Software Requirements
+We suggest you create a separate environment on your computer for using DaCapo. This helps ensure that you use the proper versions of software, etc.
 
-Install the following software packages on your computer:
+Install the following software packages on your DaCapo environment:
 
 DaCapo
 Mongo
