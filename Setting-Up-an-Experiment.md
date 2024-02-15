@@ -20,5 +20,5 @@ runs_base_dir: /path/to/my/data/storage
 
 **runs_base_dir **defines where your on-disk data will be stored. The **mongodbhost** and **mongodbname** define the mongodb host and database that will store your cloud data. If you want to store everything on disk, replace mongodbhost and mongodbname with a **single type**: files and everything will be saved to disk.
 
-Experiment Configuration
+# Experiment Configuration
 Configuration files for your experiments are created in python, using a Jupiter notebook.
