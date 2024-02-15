@@ -20,19 +20,4 @@ DaCapo helps you configure and train established machine learning models to iden
 
 ![DaCapo map](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
 
-For DaCapo to help you, you first need to: 
-1. Configure Data Splits, to tell DaCapo where to find your data.
-2. Configure the Architecture of the model you want to use, or tell DaCapo which pre-configured architecture to use.
-3. Configure Tasks to tel DaCapo what you want your model to do, e.g., identify all the mitochondria in a 3D image.
-4. Configure the Run, telling DaCapo how long you want to traing the model, how often you want to validate the model, etc.
-
-The output of the run includes the loss and validation scores for each validation step, so you can choose which iteration to use for processing your entire set.
-
-
-
-
-
-
-
-
 
