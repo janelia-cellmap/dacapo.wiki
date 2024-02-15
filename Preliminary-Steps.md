@@ -15,7 +15,7 @@ Two pairings of raw and ground truth data are needed:
 ## Hardware Requirements
 We recommend your hardware meets the following specifications:
 
-## Required Software
+## Software Requirements
 We suggest you create a separate environment on your computer for using DaCapo. This helps ensure that you use the proper versions of software, etc.
 
 Install the following software packages on your DaCapo environment:
