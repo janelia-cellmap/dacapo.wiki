@@ -18,11 +18,12 @@ We recommend your hardware meets the following specifications:
 ## Software Requirements
 We suggest you create a separate conda environment on your computer for using DaCapo. This helps ensure that you use the proper versions of software, etc.
 
-Install the following software packages on your DaCapo environment:
 
-**DaCapo**: pip install git+https://github.com/funkelab/dacapo
 
 **Python**: DaCapo is written in Python and you tell it what to do usingn Puthon scripts. This user guide aims to tell you what you need to do in Python, even if you have never used this programming language before.
+
+**DaCapo**
+[Installation and Setup Instructions](https://github.com/janelia-cellmap/dacapo/blob/main/README.md#installation-and-setup)
 
 ## Recommended but optional software
 **Mongo**: We encourage you save the data created during your DaCapo run (e.g., loss and validation data) to a mongo database. This will allow you to quickly fetch specific scores from a range of experiments for comparison. 
