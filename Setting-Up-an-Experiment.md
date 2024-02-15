@@ -24,13 +24,13 @@ runs_base_dir: /path/to/my/data/storage
 Configuration files for your experiments are created in python, using a Jupiter notebook.
 
 ## DataSplit
-    The DataSplit configuration file indicates where your data is stored, what forma it is in, whether it needs to be normalized, and What data you want to use for training, validation, and testing.
+The DataSplit configuration file indicates where your data is stored, what forma it is in, whether it needs to be normalized, and what data you want to use for training, validation, and testing.
 
 ## Architecture
-    The basic architecture typically used for training is called a UNet. You will need to specify parameters such as how much you want to downsample your image and h how many layers you want in the neural network.
+The neural network architecture used is usually one called a UNet. You will need to specify parameters such as how much you want to downsample your image and h how many layers you want in the neural network.
 
 ## Task
-    The Task configuration defines what and how you want the network to learn. 
+The Task configuration defines what and how you want the network to learn. 
     
 ## Trainer
 The Trainer configuration defines the training loop, what sort of **Augmentations** to apply during training, what learning rate and optimizer to use, and what batch size to train with.
