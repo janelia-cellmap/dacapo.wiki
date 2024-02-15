@@ -21,7 +21,12 @@ runs_base_dir: /path/to/my/data/storage
 **runs_base_dir **defines where your on-disk data will be stored. The **mongodbhost** and **mongodbname** define the mongodb host and database that will store your cloud data. If you want to store everything on disk, replace mongodbhost and mongodbname with a **single type**: files and everything will be saved to disk.
 
 # Experiment Configuration
-Configuration files for your experiments are created in python, using a Jupiter notebook.
+Configuration files for your experiments are created in python, using a Jupiter notebook.  The first thing you need to do is launch the dacapo and logging platforms by typing in the following commands:
+
+import dacapo
+import logging
+
+Now you can create your configureations.
 
 ## DataSplit
 The DataSplit configuration file indicates where your data is stored, what forma it is in, whether it needs to be normalized, and what data you want to use for training, validation, and testing.
