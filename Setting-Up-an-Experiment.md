@@ -29,7 +29,7 @@ Configuration files for your experiments are created in python, using a Jupiter 
 `import dacapo`
 `import logging`
 
-You also need to retrieve your decapo.yaml by typing:
+### ??You also need to retrieve your decapo.yaml by typing:
 
 `from dacapo.store.create_store import create_config_store`
 
@@ -40,16 +40,67 @@ Now you can create your configurations.
 ## DataSplit
 The DataSplit configuration file indicates where your data is stored, what forma it is in, whether it needs to be normalized, and what data you want to use for training, validation, and testing.
 
-> ==>Instructions for doing this are coming soon!
+### ==>Instructions for doing this are coming soon!
 
 ## Architecture
 The neural network architecture used is usually one called a UNet. You will need to specify parameters such as how much you want to downsample your image and h how many layers you want in the neural network.
 
+To configure the architecture, use this template: 
+
+`from dacapo.experiments.architectures import CNNectomeUNetConfig`
+
+`architecture_config = CNNectomeUNetConfig(`
+    `name="example_attention-upsample-unet",`
+    `input_shape=(216, 216, 216),`
+    `fmaps_out=72,`
+    `fmaps_in=1,`
+    `num_fmaps=12,`
+    `fmap_inc_factor=6,`
+    `downsample_factors=[(2, 2, 2), (3, 3, 3), (3, 3, 3)],`
+    `kernel_size_down=None,`
+    `kernel_size_up=None,`
+    `eval_shape_increase=(72, 72, 72),`
+    `upsample_factors=[(2, 2, 2)],`
+    `constant_upsample=True,`
+    `padding="valid",`
+    `use_attention=True,`
+`)`
+`config_store.store_architecture_config(architecture_config)`
+
+
+
 ## Task
-The Task configuration defines what and how you want the network to learn. 
+The Task configuration defines what and how you want the network to learn.   
+
+To configure the task, use the following template:
+
+> `from dacapo.experiments.tasks import DistanceTaskConfig`
+
+> `task_config = DistanceTaskConfig(`
+
+> `name="example_distances_8nm_mito_proxisome_many",`
+
+> `channels=["mito", "peroxisome"],`
+
+> `clip_distance=80.0,`
+
+> `scale_factor=160.0,`
+
+> `mask_distances=True,`
+
+> `clipmin=0.05,`
+
+> `clipmax=0.95,`
+
+> `)`
+
+> `config_store.store_task_config(task_config)`
     
 ## Trainer
 The Trainer configuration defines the training loop, what sort of **Augmentations** to apply during training, what learning rate and optimizer to use, and what batch size to train with.
+
+To configure the trainer, use the following template:
+
 
 
 
