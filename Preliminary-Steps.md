@@ -15,7 +15,7 @@ Two pairings of raw and ground truth data are needed:
 ## Hardware Requirements
 We recommend your hardware meets the following specifications:
 
-## Software Requirements and Installation
+## Software Requirements
 ### Conda Environment
 We suggest you create a separate conda environment on your computer for using DaCapo. This helps ensure that you use the proper versions of software, etc.
 
@@ -43,9 +43,10 @@ Be sure to select this environment when you want to run an experiment.
 DaCapo is written in Python and you tell it what to do usingn Puthon scripts. This user guide aims to tell you what you need to do in Python, even if you have never used this programming language before.
 
 ## Recommended but optional software
-### Mongo We encourage you save the data created during your DaCapo run (e.g., loss and validation data) to a mongo database. This will allow you to quickly fetch specific scores from a range of experiments for comparison. 
+### Mongo 
+We encourage you save the data created during your DaCapo run (e.g., loss and validation data) to a mongo database. This will allow you to quickly fetch specific scores from a range of experiments for comparison. 
 
-Note: this option requires some set up: you need a mongodb accessible and you need to configure DaCapo to know where to find it. 
+**Note**: this option requires some set up: you need a mongodb accessible and you need to configure DaCapo to know where to find it. 
 
 If you just want to get started quickly, you can saveall data to disk.
 
