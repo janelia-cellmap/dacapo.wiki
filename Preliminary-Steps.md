@@ -15,19 +15,39 @@ Two pairings of raw and ground truth data are needed:
 ## Hardware Requirements
 We recommend your hardware meets the following specifications:
 
-## Software Requirements
+## Software Requirements and Installation
+### Conda Environment
 We suggest you create a separate conda environment on your computer for using DaCapo. This helps ensure that you use the proper versions of software, etc.
 
+To create a new environment, type the following on the command line:
 
+conda create -n dacapo python=3.10
 
-**Python**: DaCapo is written in Python and you tell it what to do usingn Puthon scripts. This user guide aims to tell you what you need to do in Python, even if you have never used this programming language before.
+To switch to this environment, type:
+conda activate dacapo
 
-**DaCapo**
-[Installation and Setup Instructions](https://github.com/janelia-cellmap/dacapo/blob/main/README.md#installation-and-setup)
+### DaCapo
+You can install DaCapo via GitHub using pip. Type:
+
+pip install git+https://github.com/janelia-cellmap/dacapo.git
+
+Alternatively, you can clone the repository and install it locally:
+
+git clone https://github.com/janelia-cellmap/dacapo.git
+cd dacapo
+pip install -e .
+
+Be sure to select this environment when you want to run an experiment.
+
+### Python 
+DaCapo is written in Python and you tell it what to do usingn Puthon scripts. This user guide aims to tell you what you need to do in Python, even if you have never used this programming language before.
 
 ## Recommended but optional software
-**Mongo**: We encourage you save the data created during your DaCapo run (e.g., loss and validation data) to a mongo database. This will allow you to quickly fetch specific scores from a range of experiments for comparison. 
+### Mongo We encourage you save the data created during your DaCapo run (e.g., loss and validation data) to a mongo database. This will allow you to quickly fetch specific scores from a range of experiments for comparison. 
 
 Note: this option requires some set up: you need a mongodb accessible and you need to configure DaCapo to know where to find it. 
 
 If you just want to get started quickly, you can saveall data to disk.
+
+### JupyterLab
+Jupyter notebooks are a convenient way to create, run, and document code. Once you have a Jupyter notebook for running an experiment, you can make a copy that notebook to quickly configure a similar experiment: you just need to change the parameters you want to modify, without retyping all the necessary code. We also plan to offer several example notebooks to get you started.
