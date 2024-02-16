@@ -75,6 +75,18 @@ To configure the architecture, use this template code:
 ## Task
 The Task configuration defines what and how you want the network to learn.   
 
+### ???
+The following tasks and approaches are available:
+1. Semantic segmentation (e.g., Is this a mitochondrion?) <br>
+        - Signed distances---Predicts how far inside or outside of an object type a voxel is <br>
+        - One-hot encoding of different types of objects---each output unit predicts a single, unique object type<br>
+1. Instance Segmentation (e.g., Which mitochondrion is this?) <br>
+        * Affinities---Predicts whether voxels are part off the same structure as neighboring voxels<br>
+        * Local Shape Descriptors---Predicts organelle boundaries using affinity, size, offset to center of mass, and directionality
+
+          
+
+
 To configure the task, use the following template code:
 
 `from dacapo.experiments.tasks import DistanceTaskConfig`  
