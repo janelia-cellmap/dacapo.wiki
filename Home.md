@@ -5,8 +5,8 @@ Welcome to the dacapo wiki!
 In this wiki user guide, you can find what you need to use DaCapo.
 
 * Introduction to DaCapo and machine learning  
-* * DaCapo workflow
-* * Final product from DaCapo
+  * DaCapo workflow
+  * Final product from DaCapo
 * What you need before you start using DaCapo
 * Creating configuration files to tell DaCapo wht to do
 * Performing and evaluating a DaCapo run
