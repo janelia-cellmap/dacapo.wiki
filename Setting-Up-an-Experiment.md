@@ -1,4 +1,4 @@
-Each time you run an experiment on DaCapo, you have to tell it where to store the output, where to find your data (**DataSplit**), how to configure the neural network structure (**Architecture**), what you want the network to learn (**Task**), and how you want the network to learn (**Training**)
+Each time you run an experiment on DaCapo, you have to tell it where to store the output, where to find your data (**DataSplit**), how to configure the neural network structure (**Architecture**), what you want the network to learn (**Task**), and how you want the network to learn (**Training**). Finally, you have to configure the training run.
 
 # Data Storage
 
@@ -143,4 +143,56 @@ trainer_config = GunpowderTrainerConfig(
     clip_raw=True,
 )
 config_store.store_trainer_config(trainer_config)
+```
+## Run Configuration
+
+The last step before executing a run is to configure the run. You need to specify 
+* the starting point of the network (from scratch or from a partially trained network (**start_config**)
+* How many times the data should be passed through the network (**iterations**) 
+* How often to run a validation step
+* How many times to repeat the run
+* Which DataSplit, Architecture, Task, and Trainer configuration files to use
+
+
+```python
+from dacapo.experiments.starts import StartConfig
+from dacapo.experiments import RunConfig
+from dacapo.experiments.run import Run
+
+# start_config = None
+
+# Uncomment to start from a pretrained model
+start_config = StartConfig(
+    "setup04",
+    "best",
+)
+
+iterations = 200000
+validation_interval = 5
+repetitions = 3
+for i in range(repetitions):
+    run_config = RunConfig(
+        name=("_").join(
+            [
+                "example",
+                "scratch" if start_config is None else "finetuned",
+                datasplit_config.name,
+                task_config.name,
+                architecture_config.name,
+                trainer_config.name,
+            ]
+        )
+        + f"__{i}",
+        datasplit_config=datasplit_config,
+        task_config=task_config,
+        architecture_config=architecture_config,
+        trainer_config=trainer_config,
+        num_iterations=iterations,
+        validation_interval=validation_interval,
+        repetition=i,
+        start_config=start_config,
+    )
+
+    print(run_config.name)
+    config_store.store_run_config(run_config)
 ```
