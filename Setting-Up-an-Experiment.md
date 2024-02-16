@@ -49,7 +49,7 @@ The neural network architecture used is usually one called a UNet. You will need
 
 To configure the architecture, use this template code: 
 
-`from dacapo.experiments.architectures import CNNectomeUNetConfig`
+> `from dacapo.experiments.architectures import CNNectomeUNetConfig`
 
 > `architecture_config = CNNectomeUNetConfig(` <br>
 >     `    name="example_attention-upsample-unet",`<br>
@@ -66,7 +66,7 @@ To configure the architecture, use this template code:
 >     `    constant_upsample=True,`<br>
 >     `    padding="valid",`<br>
 >     `    use_attention=True,`<br>
-> `)`
+> `)`<br>
 > `config_store.store_architecture_config(architecture_config)`
 
 
@@ -87,17 +87,16 @@ The following approaches are available to performing these tasks:
 
 To configure the task, use the following template code:
 
-> `from dacapo.experiments.tasks import DistanceTaskConfig`  
-> `task_config = DistanceTaskConfig(`    
-> `name="example_distances_8nm_mito_proxisome_many",`  
-> `channels=["mito", "peroxisome"],`  
-> `clip_distance=80.0,`  
-> `scale_factor=160.0,`  
-> `mask_distances=True,`   
-> `clipmin=0.05,`   
-> `clipmax=0.95,`   
-> `)`. 
-
+> `from dacapo.experiments.tasks import DistanceTaskConfig`<br>
+> `task_config = DistanceTaskConfig(`<br>
+> `    name="example_distances_8nm_mito_proxisome_many",`<br>
+> `    channels=["mito", "peroxisome"],`<br>
+> `    clip_distance=80.0,`<br>
+> `    scale_factor=160.0,`<br>
+> `    mask_distances=True,`<br>
+> `    clipmin=0.05,`<br>
+> `    clipmax=0.95,`<br>
+> `)`<br>
 > `config_store.store_task_config(task_config)`
     
 ## Trainer
@@ -105,35 +104,34 @@ The Trainer configuration defines the training loop, what sort of **Augmentation
 
 To configure the trainer, use the following template code:
 
-`from dacapo.experiments.trainers import GunpowderTrainerConfig`  
-`from dacapo.experiments.trainers.gp_augments import (`  
-    `ElasticAugmentConfig,`   
-    `GammaAugmentConfig,`  
-    `IntensityAugmentConfig,`   
-    `IntensityScaleShiftAugmentConfig,`    
-`)`
-
-`trainer_config = GunpowderTrainerConfig(`   
-    `name="default",`   
-    `batch_size=2,`   
-    `learning_rate=0.0001,`   
-    `num_data_fetchers=20,`   
-    `augments=[`   
-        `ElasticAugmentConfig(`   
-            `control_point_spacing=[100, 100, 100],`  
-            `control_point_displacement_sigma=[10.0, 10.0, 10.0],`  
-            `rotation_interval=(0.0, 1.5707963267948966),`   
-            `subsample=8,`.  
-            `uniform_3d_rotation=True,`  
-        `),` 
-        `IntensityAugmentConfig(scale=(0.25, 1.75), shift=(-0.5, 0.35), clip=True),`  
-        `GammaAugmentConfig(gamma_range=(0.5, 2.0)),`. 
-        `IntensityScaleShiftAugmentConfig(scale=2.0, shift=-1.0),`   
-    `],`  
-    `snapshot_interval=10000,`   
-    `min_masked=0.05,`   
-    `clip_raw=True,`   
-`)`   
-`config_store.store_trainer_config(trainer_config)`
+> `from dacapo.experiments.trainers import GunpowderTrainerConfig` <br>
+> `from dacapo.experiments.trainers.gp_augments import (`<br>
+>     `    ElasticAugmentConfig,`<br>
+>     `    GammaAugmentConfig,`<br>
+>     `    IntensityAugmentConfig,`<br>
+>     `    IntensityScaleShiftAugmentConfig,`<br>
+> `)`<br>
+> `trainer_config = GunpowderTrainerConfig(`<br>
+>     `    name="default",`<br>
+>     `    batch_size=2,`<br>
+>     `    learning_rate=0.0001,`<br>
+>     `    num_data_fetchers=20,`<br>
+>     `    augments=[`<br>
+>         `        ElasticAugmentConfig(`<br>
+>             `        control_point_spacing=[100, 100, 100],`<br>
+>             `        control_point_displacement_sigma=[10.0, 10.0, 10.0],`<br>
+>             `        rotation_interval=(0.0, 1.5707963267948966),`<br>
+>             `        subsample=8,`<br>
+>             `        uniform_3d_rotation=True,`<br>
+>         `    ),`<br>
+>         `    IntensityAugmentConfig(scale=(0.25, 1.75), shift=(-0.5, 0.35), clip=True),`<br>
+>         `    GammaAugmentConfig(gamma_range=(0.5, 2.0)),`<br>
+>         `    IntensityScaleShiftAugmentConfig(scale=2.0, shift=-1.0),`<br>
+>     `    ],`<br>
+>     `    snapshot_interval=10000,`<br>
+>     `    min_masked=0.05,`<br>
+>     `    clip_raw=True,`<br>
+> `)`<br>
+> `config_store.store_trainer_config(trainer_config)`<br>
 
 
