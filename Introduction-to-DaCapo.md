@@ -21,10 +21,9 @@ DaCapo helps you configure and train established machine learning models to iden
 ![DaCapo map](https://github.com/janelia-cellmap/dacapo/blob/images/dacapo_git_map%20copy.png?raw=true)
 
 ## DaCapo Workflow
-1. Collect EM or light microscopy images
-1. Produce ground truth data for training
-1. Launch DaCapo
-1. Configure a Run
-1. Perform and evaluate the fun 
-1. Post-processing
-1. Next steps
+
+1. Preliminary step: produce ground truth data for training
+1. Configure a run
+1. Perform and evaluate the run 
+1. Post-processing steps
+1. Use your results
