@@ -83,7 +83,7 @@ The following approaches are available to performing these tasks:
 * Signed distances---Predicts how far inside or outside of an object type a voxel is <br>
 * One-hot encoding of different types of objects---each output unit predicts a single, unique object type
 
-**Instance segmentation approaches** br>
+**Instance segmentation approaches<br>
 * Affinities---Predicts whether voxels are part off the same structure as neighboring voxels<br>
 * Local Shape Descriptors---Predicts organelle boundaries using size, offset to center of mass, and directionality
 
