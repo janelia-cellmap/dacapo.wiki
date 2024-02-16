@@ -14,33 +14,35 @@ DaCapo has the following data storage components:
 ## Defining Storage Locations
 To define where this data goes, use a text editor to create a configuration file called dacapo.yaml. Here is a template for the content of the file:
 
-`mongodbhost: mongodb://dbuser:dbpass@dburl:dbport/`
-`mongodbname: dacapo`
-`runs_base_dir: /path/to/my/data/storage`
+> `mongodbhost: mongodb://dbuser:dbpass@dburl:dbport/`
+> `mongodbname: dacapo`
+> `runs_base_dir: /path/to/my/data/storage`
 
 The **runs_base_dir ** command defines where your on-disk data will be stored. The **mongodbhost** and **mongodbname** commands define the mongodb host and database that will store your cloud data. If you want to store everything on disk, replace mongodbhost and mongodbname with:
 
-`type: files`
-`runs_base_dir: /path/to/my/data/storage`
+> `type: files`
+> `runs_base_dir: /path/to/my/data/storage`
 
 # Experiment Configuration
 Configuration files for your experiments are created in python, using a Jupiter notebook.  The first thing you need to do is launch the dacapo and logging platforms by typing in the following commands:
 
-`import dacapo`
-`import logging`
+> `import dacapo`
+> `import logging`
 
-### ??You also need to retrieve your decapo.yaml by typing:
+# ????
+You also need to retrieve your decapo.yaml by typing:
 
-`from dacapo.store.create_store import create_config_store`
+> `from dacapo.store.create_store import create_config_store`
 
-`config_store = create_config_store()`
+> `config_store = create_config_store()`
 
 **Now you can create your configurations.**
 
 ## DataSplit
 The DataSplit configuration file indicates where your training, validation, and testing data are stored, what forma it is in, and whether it needs to be normalized.
 
-### ==>Instructions for doing this are coming soon!
+# ????
+Instructions for doing this are coming soon!
 
 ## Architecture
 The neural network architecture used is usually one called a UNet. You will need to specify parameters such as how much you want to downsample your image and h how many layers you want in the neural network.
@@ -49,58 +51,54 @@ To configure the architecture, use this template code:
 
 `from dacapo.experiments.architectures import CNNectomeUNetConfig`
 
-`architecture_config = CNNectomeUNetConfig(` 
- 
-    `name="example_attention-upsample-unet",`  
-    `input_shape=(216, 216, 216),`  
-    `fmaps_out=72,`   
-    `fmaps_in=1,`  
-    `num_fmaps=12,`   
-    `fmap_inc_factor=6,`  
-    `downsample_factors=[(2, 2, 2), (3, 3, 3), (3, 3, 3)],`    
-    `kernel_size_down=None,`  
-    `kernel_size_up=None,`  
-    `eval_shape_increase=(72, 72, 72),`   
-    `upsample_factors=[(2, 2, 2)],`  
-    `constant_upsample=True,`. 
-    `padding="valid",`   
-    `use_attention=True,`  
-
-`)`
-
-`config_store.store_architecture_config(architecture_config)`
-
+> `architecture_config = CNNectomeUNetConfig(` <br>
+>     `    name="example_attention-upsample-unet",`<br>
+>     `    input_shape=(216, 216, 216),`<br>
+>     `    fmaps_out=72,`<br>
+>     `    fmaps_in=1,`<br>
+>     `    num_fmaps=12,`<br>
+>     `    fmap_inc_factor=6,`<br>
+>     `    downsample_factors=[(2, 2, 2), (3, 3, 3), (3, 3, 3)],`<br>
+>     `    kernel_size_down=None,`<br>
+>     `    kernel_size_up=None,`<br>
+>     `    eval_shape_increase=(72, 72, 72),`<br>
+>     `    upsample_factors=[(2, 2, 2)],`<br>
+>     `    constant_upsample=True,`<br>
+>     `    padding="valid",`<br>
+>     `    use_attention=True,`<br>
+> `)`
+> `config_store.store_architecture_config(architecture_config)`
 
 
 ## Task
 The Task configuration defines what and how you want the network to learn.   
 
-### ???
-The following tasks and approaches are available:
-1. Semantic segmentation (e.g., Is this a mitochondrion?) <br>
-        - Signed distances---Predicts how far inside or outside of an object type a voxel is <br>
-        - One-hot encoding of different types of objects---each output unit predicts a single, unique object type<br>
-1. Instance Segmentation (e.g., Which mitochondrion is this?) <br>
-        * Affinities---Predicts whether voxels are part off the same structure as neighboring voxels<br>
-        * Local Shape Descriptors---Predicts organelle boundaries using affinity, size, offset to center of mass, and directionality
+### What types of tasks are available to use?
+DaCapo can be used to train a network model to perform either **semantic segmentation** (e.g., Is this a mitochondrion?) or **instance segmentation** (e.g., Which mitochondrion is this?).
+The following approaches are available to performing these tasks:
 
-          
+**Semantic segmentation approaches<br>
+* Signed distances---Predicts how far inside or outside of an object type a voxel is <br>
+* One-hot encoding of different types of objects---each output unit predicts a single, unique object type
 
+**Instance segmentation approaches** br>
+* Affinities---Predicts whether voxels are part off the same structure as neighboring voxels<br>
+* Local Shape Descriptors---Predicts organelle boundaries using size, offset to center of mass, and directionality
 
 To configure the task, use the following template code:
 
-`from dacapo.experiments.tasks import DistanceTaskConfig`  
-`task_config = DistanceTaskConfig(`    
-`name="example_distances_8nm_mito_proxisome_many",`  
-`channels=["mito", "peroxisome"],`  
-`clip_distance=80.0,`  
-`scale_factor=160.0,`  
-`mask_distances=True,`   
-`clipmin=0.05,`   
-`clipmax=0.95,`   
-`)`. 
+> `from dacapo.experiments.tasks import DistanceTaskConfig`  
+> `task_config = DistanceTaskConfig(`    
+> `name="example_distances_8nm_mito_proxisome_many",`  
+> `channels=["mito", "peroxisome"],`  
+> `clip_distance=80.0,`  
+> `scale_factor=160.0,`  
+> `mask_distances=True,`   
+> `clipmin=0.05,`   
+> `clipmax=0.95,`   
+> `)`. 
 
-`config_store.store_task_config(task_config)`
+> `config_store.store_task_config(task_config)`
     
 ## Trainer
 The Trainer configuration defines the training loop, what sort of **Augmentations** to apply during training, what learning rate and optimizer to use, and what batch size to train with.
