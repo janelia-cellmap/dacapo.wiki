@@ -35,10 +35,10 @@ Configuration files for your experiments are created in python, using a Jupiter 
 
 `config_store = create_config_store()`
 
-Now you can create your configurations.
+**Now you can create your configurations.**
 
 ## DataSplit
-The DataSplit configuration file indicates where your data is stored, what forma it is in, whether it needs to be normalized, and what data you want to use for training, validation, and testing.
+The DataSplit configuration file indicates where your training, validation, and testing data are stored, what forma it is in, and whether it needs to be normalized.
 
 ### ==>Instructions for doing this are coming soon!
 
@@ -49,7 +49,8 @@ To configure the architecture, use this template code:
 
 `from dacapo.experiments.architectures import CNNectomeUNetConfig`
 
-`architecture_config = CNNectomeUNetConfig(`  
+`architecture_config = CNNectomeUNetConfig(` 
+ 
     `name="example_attention-upsample-unet",`  
     `input_shape=(216, 216, 216),`  
     `fmaps_out=72,`   
@@ -64,6 +65,7 @@ To configure the architecture, use this template code:
     `constant_upsample=True,`. 
     `padding="valid",`   
     `use_attention=True,`  
+
 `)`
 
 `config_store.store_architecture_config(architecture_config)`
